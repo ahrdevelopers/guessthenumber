@@ -1,0 +1,48 @@
+<!-- 1763633863961 -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="./patch/_cloner-v3-35.js"></script>
+<script src="./patch/_cloner-monitor-v1-8.js?/web=ubg6969/guessthenumber=guess-the-number/"></script>
+<script src="./patch/web/_cloner.js"></script>
+
+    <title>Guess the Number Game</title>
+  </head>
+  <body style="background-color: #000; color: #fff; text-align: center; margin-top: 20%;">
+    <h1>Guess the Number Game</h1>
+    <p>Guess a number between 1 and 100:</p>
+    <p>Everything made by ChatGPT besides cheat button</p>
+    <input type="text" id="guessInput">
+    <button onclick="checkGuess()">Submit</button><button style="margin-left: 5px; "  onclick="cheat()">Cheat</button>
+    <p id="result"></p>
+
+    <script>
+      var answer = Math.floor(Math.random() * 100) + 1;
+      var attempts = 0;
+
+      function checkGuess() {
+        var guess = parseInt(document.getElementById("guessInput").value);
+
+        if (isNaN(guess)) {
+          document.getElementById("result").innerHTML = "Please enter a valid number.";
+        } else if (guess < 1 || guess > 100) {
+          document.getElementById("result").innerHTML = "Please enter a number between 1 and 100.";
+        } else if (guess < answer) {
+          document.getElementById("result").innerHTML = "Too low! Try again.";
+          attempts++;
+        } else if (guess > answer) {
+          document.getElementById("result").innerHTML = "Too high! Try again.";
+          attempts++;
+        } else {
+          attempts++;
+          document.getElementById("result").innerHTML = "Congratulations, you guessed the number in " + attempts + " attempts!";
+          document.getElementById("guessInput").disabled = true;
+        }
+      }
+      function cheat() {
+        document.getElementById("result").innerHTML = "The Answer is: " + answer;
+        }
+    </script>
+  <script defer src="./patch/cloudflare/beacon.min.js?https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" __integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"9a1732fb60d43912","version":"2025.9.1","r":1,"token":"f7f8117167db429baf36b46246715131","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}}}' crossorigin="anonymous"></script>
+</body>
+</html>
